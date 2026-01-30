@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>letter</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=VT323&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      background: #e6e1d9;
+      font-family: 'VT323', monospace;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .card {
+      width: 420px;
+      background: #f5f3ef;
+      border: 2px solid #777;
+      border-radius: 6px;
+    }
+
+    .card-header {color: lightblue;
+      border-bottom: 2px solid #777;
+      padding: 8px 12px;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+    }
+
+    .card-body {
+      padding: 30px;
+      text-align: center;
+    }
+
+    .message {
+      font-size: 24px;
+    }
+
+    .highlight {
+      color: #e08a4f;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 6px 16px;
+      font-family: inherit;
+      font-size: 18px;
+      border: 2px solid #777;
+      background: none;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #ddd;
+    }
+
+    /* POPUP */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.4);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .letter {font-family: Playfair Display, serif;color: lightblue;
+      background: #fdfcf9;
+      padding: 30px;
+      width: 600px;
+      border: 2px solid #777;
+      font-size: 20px;
+      white-space: pre-wrap;
+    }
+  </style>
+</head>
+<body>
+
+  <section class="card">
+    <header class="card-header">
+      from Kassie &lt;3
+    </header>
+
+    <div class="card-body">
+      <p class="message">
+        hi! spent a while making this for u <span class="highlight">..bum.</span>
+      </p>
+
+      <button id="openLetter">letter</button>
+    </div>
+  </section>
+
+  <!-- POPUP -->
+  <div class="overlay hidden" id="overlay">
+    <div class="letter">
+      <p id="typedText"></p>
+      <button id="closeLetter">close</button>
+    </div>
+  </div>
+
+  <script>
+    const openBtn = document.getElementById("openLetter");
+    const closeBtn = document.getElementById("closeLetter");
+    const overlay = document.getElementById("overlay");
+    const typedText = document.getElementById("typedText");
+
+    const letterMessage =
+      "hai!\n\n I honestly dont understand why I made this, it was like so hard, complicated, and genuinely frustrating! *cry* However I probably did get some help from.. chatgpt and ahem ahem youtube.. Anyways, I really hope you like this even if it's simple. I care about you, alot, maybe even more than you think. Sometimes I think about how lucky I am to know someone like you. You're patient, funny, considerate, and you try your best to understand me, even if I'm very confusing. I think about you a lot, I still cant get over our 6 hour call.. and your laughter at those damn crusalis messages </3. I even wonder how someone like me deserves to be present in the same timeline or universe as you, do you ever think about that? I never expected me, a distant person to care so much about someone.  What would life be if we never met eachother? Personally I'd just have no one to talk to, I'd just be a fat chud and I probably would just sleep all day. I don't do that much anyway. What do you think? Anyhow, I hope you liked this! (you should like this)\n\n- ur fav person, kassie <3";
+
+    let index = 0;
+
+    function typeLetter() {
+      if (index < letterMessage.length) {
+        typedText.textContent += letterMessage[index];
+        index++;
+        setTimeout(typeLetter, 90); //slightly slower
+      }
+    }
+
+    openBtn.addEventListener("click", () => {
+      overlay.classList.remove("hidden");
+      typedText.textContent = "";
+      index = 0;
+      typeLetter();
+    });
+
+    closeBtn.addEventListener("click", () => {
+      overlay.classList.add("hidden");
+    });
+  </script>
+
+</body>
+</html>
